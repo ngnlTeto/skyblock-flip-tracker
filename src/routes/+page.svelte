@@ -29,30 +29,42 @@
 	});
 
 	const flipPrices = $derived(
-		flips.map((flip) => {
-			const outputItem = {
-				...itemMap.get(flip.outputItem.itemId!)!,
-				quantity: flip.outputItem.quantity
-			};
-			const inputItems = flip.inputItems.map((i) => ({
-				...itemMap.get(i.itemId!)!,
-				quantity: i.quantity
-			}));
+		flips
+			.map((flip) => {
+				const outputItemData = itemMap.get(flip.outputItem.itemId!);
+				// Skip flips referencing items no longer in database
+				if (!outputItemData) return null;
 
-			const totalInputPrice = sum(inputItems.map((i) => (i.buyPrice ?? 0) * i.quantity));
+				const outputItem = {
+					...outputItemData,
+					quantity: flip.outputItem.quantity
+				};
+				const inputItems = flip.inputItems
+					.map((i) => {
+						const itemData = itemMap.get(i.itemId!);
+						if (!itemData) return null;
+						return {
+							...itemData,
+							quantity: i.quantity
+						};
+					})
+					.filter((i) => i !== null);
 
-			return {
-				id: flip.id,
-				outputItem,
-				inputItems,
-				category: flip.category,
-				isActive: flip.isActive,
-				notes: flip.notes,
-				profit:
-					outputItem.sellPrice && totalInputPrice ? outputItem.sellPrice * outputItem.quantity - totalInputPrice : null,
-				totalInputPrice
-			};
-		})
+				const totalInputPrice = sum(inputItems.map((i) => (i.buyPrice ?? 0) * i.quantity));
+
+				return {
+					id: flip.id,
+					outputItem,
+					inputItems,
+					category: flip.category,
+					isActive: flip.isActive,
+					notes: flip.notes,
+					profit:
+						outputItem.sellPrice && totalInputPrice ? outputItem.sellPrice * outputItem.quantity - totalInputPrice : null,
+					totalInputPrice
+				};
+			})
+			.filter((flip) => flip !== null)
 	);
 	const activeFlipPrices = $derived(flipPrices.filter((f) => f.isActive));
 
