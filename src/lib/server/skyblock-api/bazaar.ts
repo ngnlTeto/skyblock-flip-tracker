@@ -1,5 +1,5 @@
-import type { BazaarResponse } from '#lib/types/api';
-import type { ItemPrice } from '#lib/types/db';
+import type { BazaarResponse } from '#lib/types/api.js';
+import type { ItemPrice } from '#lib/types/db.js';
 import { instaFetch, itemIdToName } from '#lib/utils.js';
 import { getItems } from './items';
 

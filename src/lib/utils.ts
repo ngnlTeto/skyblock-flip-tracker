@@ -13,8 +13,8 @@ export type WithoutChildren<T> = T extends { children?: any } ? Omit<T, 'childre
 export type WithoutChildrenOrChild<T> = WithoutChildren<WithoutChild<T>>;
 export type WithElementRef<T, U extends HTMLElement = HTMLElement> = T & { ref?: U | null };
 
-export async function instaFetch(url: string): Promise<any> {
-	return (await fetch(url)).json();
+export async function instaFetch<T = unknown>(url: string): Promise<T> {
+	return (await fetch(url)).json() as Promise<T>;
 }
 
 export function capitalize(str: string): string {
@@ -40,6 +40,7 @@ export function betterMax<T>(arr: T[], callback: (item: T) => number | null): T 
 		if (num === null) continue;
 
 		if (highestNumber < num) {
+			highestNumber = num;
 			highestItem = item;
 		}
 	}

@@ -1,4 +1,4 @@
-import { CircleSlash2, Gavel, Hammer, ShoppingCart, Sparkles } from 'lucide-svelte';
+import { CircleSlash2, Gavel, Hammer, ShoppingCart, Sparkles } from '@lucide/svelte';
 
 export interface Flip {
 	id: string;

@@ -1,16 +1,16 @@
 <script lang="ts">
 	import type { PageProps } from './$types';
 	import { onMount } from 'svelte';
-	import { Plus, Pencil, Trash2, Search, RefreshCw, Download, Upload } from 'lucide-svelte';
+	import { Plus, Pencil, Trash2, Search, RefreshCw, Download, Upload } from '@lucide/svelte';
 	import * as Card from '#lib/components/ui/card/index.js';
 	import * as Table from '#lib/components/ui/table/index.js';
 	import * as ToggleGroup from '#lib/components/ui/toggle-group/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
 	import EditFlipDialog from '#lib/components/edit-flip-dialog.svelte';
-	import type { ItemPrice } from '#lib/types/db';
+	import type { ItemPrice } from '#lib/types/db.js';
 	import { type Flip, FlipCategory, getCategoryInfo } from '#lib/flip.js';
-	import { invalidateAll } from '$app/navigation';
+	import { refreshAll } from '$app/navigation';
 	import { betterMax, formatCoins, getProfitColor, sum } from '#lib/utils.js';
 	import { toast } from 'svelte-sonner';
 
@@ -60,7 +60,9 @@
 					isActive: flip.isActive,
 					notes: flip.notes,
 					profit:
-						outputItem.sellPrice && totalInputPrice ? outputItem.sellPrice * outputItem.quantity - totalInputPrice : null,
+						outputItem.sellPrice && totalInputPrice
+							? outputItem.sellPrice * outputItem.quantity - totalInputPrice
+							: null,
 					totalInputPrice
 				};
 			})
@@ -140,7 +142,7 @@
 		isReloading = true;
 		try {
 			await fetch('/api/reload-prices', { method: 'GET' });
-			invalidateAll();
+			refreshAll();
 		} finally {
 			isReloading = false;
 		}
@@ -363,7 +365,9 @@
 								</div>
 							</Table.Cell>
 							<Table.Cell class="text-right">{formatCoins(flip.totalInputPrice || 0)}</Table.Cell>
-							<Table.Cell class="text-right">{formatCoins(flip.outputItem.sellPrice * flip.outputItem.quantity || 0)}</Table.Cell>
+							<Table.Cell class="text-right">
+								{formatCoins((flip.outputItem.sellPrice ?? 0) * flip.outputItem.quantity || 0)}
+							</Table.Cell>
 							<Table.Cell class="text-right {getProfitColor(flip.profit)}">
 								{formatCoins(flip.profit || 0)}
 							</Table.Cell>

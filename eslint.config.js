@@ -39,6 +39,13 @@ export default defineConfig(
 		}
 	},
 	{
+		// Disable navigation rule for shadcn-svelte UI components (auto-generated)
+		files: ['src/lib/components/ui/**/*.svelte'],
+		rules: {
+			'svelte/no-navigation-without-resolve': 'off'
+		}
+	},
+	{
 		// Override or add rule settings here, such as:
 		// 'svelte/button-has-type': 'error'
 		rules: {

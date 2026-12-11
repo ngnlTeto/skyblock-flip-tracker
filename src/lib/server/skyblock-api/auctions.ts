@@ -1,8 +1,8 @@
-import type { Auction, AuctionsResponse } from '#lib/types/api';
+import type { Auction, AuctionsResponse } from '#lib/types/api.js';
 import { instaFetch, itemIdToName, removeDupplicateItems } from '#lib/utils.js';
 import { gunzipSync } from 'zlib';
 import { parse } from 'prismarine-nbt';
-import type { ItemPrice } from '#lib/types/db';
+import type { ItemPrice } from '#lib/types/db.js';
 import { getItems } from './items';
 
 export async function getAuctionPrices(): Promise<ItemPrice[]> {
@@ -76,6 +76,7 @@ export async function getAuctionPrices(): Promise<ItemPrice[]> {
 	return removeDupplicateItems(pricesList);
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- NBT data structure is dynamic
 async function extractItemBytes(itemBytes: string): Promise<any> {
 	const buffer = Buffer.from(itemBytes, 'base64');
 	const decompressed = gunzipSync(buffer);

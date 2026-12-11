@@ -45,7 +45,7 @@ export interface AuctionsResponse {
 	auctions: Auction[];
 }
 
-interface Auction {
+export interface Auction {
 	uuid: string;
 	auctioneer: string;
 	profile_id: string;
@@ -72,26 +72,26 @@ interface Auction {
 //#endregion
 
 //#region Items
-interface ItemsResponse {
+export interface ItemsResponse {
 	success: boolean;
 	lastUpdated: number;
 	items: SkyblockItem[];
 }
 
-interface SkyblockItem {
+export interface SkyblockItem {
 	id: string;
 	name: string;
 	material: string;
 	durability?: number;
-	skin?: ItemSkin;
+	skin?: unknown;
 	category?: string;
 	tier?: string;
 	npc_sell_price?: number;
 	color?: string;
 	glowing?: boolean;
 	stats?: Record<string, number>;
-	requirements?: Requirement[];
-	essence?: EssenceCost;
-	[key: unknown]: unknown;
+	requirements?: unknown[];
+	essence?: unknown;
+	[key: string]: unknown;
 }
 //#endregion
