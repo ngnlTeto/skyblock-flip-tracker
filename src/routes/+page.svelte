@@ -48,7 +48,8 @@
 				category: flip.category,
 				isActive: flip.isActive,
 				notes: flip.notes,
-				profit: outputItem.sellPrice && totalInputPrice ? outputItem.sellPrice - totalInputPrice : null,
+				profit:
+					outputItem.sellPrice && totalInputPrice ? outputItem.sellPrice * outputItem.quantity - totalInputPrice : null,
 				totalInputPrice
 			};
 		})
@@ -350,7 +351,7 @@
 								</div>
 							</Table.Cell>
 							<Table.Cell class="text-right">{formatCoins(flip.totalInputPrice || 0)}</Table.Cell>
-							<Table.Cell class="text-right">{formatCoins(flip.outputItem.sellPrice || 0)}</Table.Cell>
+							<Table.Cell class="text-right">{formatCoins(flip.outputItem.sellPrice * flip.outputItem.quantity || 0)}</Table.Cell>
 							<Table.Cell class="text-right {getProfitColor(flip.profit)}">
 								{formatCoins(flip.profit || 0)}
 							</Table.Cell>
